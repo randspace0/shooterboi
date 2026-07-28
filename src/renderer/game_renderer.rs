@@ -80,9 +80,7 @@ impl GameSceneRenderer {
         let render_objects_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("Rendering objects"),
             contents: any_slice_as_u8_slice(
-                render_objects
-                    .get_objects_and_active_len(&camera.get_frustum())
-                    .as_slice(),
+                render_objects.get_objects_and_active_len(&camera.get_frustum()),
             ),
             usage: if cfg!(target_arch = "wasm32") {
                 wgpu::BufferUsages::UNIFORM

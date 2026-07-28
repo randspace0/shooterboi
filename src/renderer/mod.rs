@@ -153,7 +153,7 @@ impl Renderer {
             self.queue.write_buffer(
                 &self.game_renderer.render_objects_buffer,
                 0,
-                any_slice_as_u8_slice(objects.as_slice()),
+                any_slice_as_u8_slice(objects),
             );
         }
 
