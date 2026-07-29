@@ -127,7 +127,7 @@ impl RenderObjects {
         self.render_objects_static.clear();
     }
 
-    pub fn get_objects_and_active_len(&mut self, frustum: &Frustum) -> Vec<RenderQueueData> {
+    pub fn get_objects_and_active_len(&mut self, frustum: &Frustum) -> &[RenderQueueData] {
         for object in self.resulted_objects.iter_mut() {
             *object = RenderQueueData::new_none();
         }
@@ -152,6 +152,6 @@ impl RenderObjects {
             }
         }
         self.render_objects.clear();
-        self.resulted_objects.clone()
+        self.resulted_objects.as_slice()
     }
 }
