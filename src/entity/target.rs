@@ -107,7 +107,7 @@ impl SphereTarget {
         {
             let sink = rodio::Sink::try_new(&audio_context.output_stream_handle).unwrap();
             sink.append(
-                rodio::Decoder::new(BufReader::new(Cursor::new(AUDIO_FILE_SHOOTED.to_vec())))
+                rodio::Decoder::new(BufReader::new(Cursor::new(AUDIO_FILE_SHOOTED)))
                     .unwrap(),
             );
             audio_context.push(Sink::Regular(sink));
