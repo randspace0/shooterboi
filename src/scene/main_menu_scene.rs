@@ -53,7 +53,7 @@ pub fn play_bgm(message: &MaybeMessage, audio_context: &mut AudioContext) {
         {
             let sink = rodio::Sink::try_new(&audio_context.output_stream_handle).unwrap();
             sink.append(
-                rodio::Decoder::new(BufReader::new(Cursor::new(AUDIO_FILE_AWESOMENESS.to_vec())))
+                rodio::Decoder::new(BufReader::new(Cursor::new(AUDIO_FILE_AWESOMENESS)))
                     .unwrap()
                     .repeat_infinite(),
             );
