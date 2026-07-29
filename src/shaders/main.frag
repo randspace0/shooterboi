@@ -259,11 +259,7 @@ Distance sd_city(vec3 p) {
         q.y -= height;
 
         // Building 2nd floor
-        for (uint k = 0; k < 3; ++k) {
-            float x_s_2 = mix(0., x_s, hash1(block, height));
-            float z_s_2 = mix(0., z_s, hash1(block, height + 2.));
-            d = min(d, sd_box(q, vec3(5.)));
-        }
+        d = min(d, sd_box(q, vec3(5.)));
     }
     Distance m = Distance(d * .9, MATERIAL_BUILDING, SENTINEL_IDX);
     return m;

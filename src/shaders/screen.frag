@@ -265,11 +265,33 @@ const vec3 CAM_DIR = vec3(0., 0., -1.);
 const vec3 SKYCOLOR = vec3(113., 188., 225.) / 255.0;
 const vec3 CAM_POS = vec3(0.);
 
+// Same gun_pos used inside scene_dist(). Kept separate on purpose: this one
+// only feeds the bounding-sphere early-out below, not the SDF itself.
+const vec3 GUN_POS = vec3(1., -0.5, -5.);
+// Generous sphere (in the gun/hand model's local space, centered on local
+// origin) containing all of sd_silver_horn + sd_holding_hand, whose farthest
+// point is the forearm capsule end at local (0,-.9,4) + its .25 radius, ~4.35
+// from local origin. Lets us skip ray_march entirely for rays that provably
+// can't reach the model, with no change to what ends up on screen.
+const float GUN_BOUNDING_RADIUS = 6.0;
+
 void main()
 {
     vec3 ray_view_dir = ray_view_dir(reso_time.xy, gl_FragCoord.xy);
     mat4 view_to_world = view_matrix(CAM_POS, CAM_DIR);
     vec3 ray_world_dir = (view_to_world * vec4(ray_view_dir, 0.0)).xyz;
+
+    // scene_dist() evaluates sd_*(rot * pos - GUN_POS) with pos = t * ray_world_dir
+    // (CAM_POS is the origin), i.e. rot * pos - GUN_POS = -GUN_POS + t * (rot * ray_world_dir).
+    // So testing this local-space ray against the bounding sphere is exact.
+    mat3 rot = rot_x(-fov_shootanim.y);
+    vec3 local_ray_origin = -GUN_POS;
+    vec3 local_ray_dir = rot * ray_world_dir;
+    float b = dot(local_ray_origin, local_ray_dir);
+    float c = dot(local_ray_origin, local_ray_origin) - GUN_BOUNDING_RADIUS * GUN_BOUNDING_RADIUS;
+    if (b * b - c < 0.0) {
+        discard;
+    }
 
     Distance d = ray_march(CAM_POS, ray_world_dir);
 
