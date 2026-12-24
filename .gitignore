@@ -2,3 +2,4 @@
 /dist
 /db
 /src/shaders/*.spv
+.tokensave
